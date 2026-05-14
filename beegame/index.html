@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蜜蜂授粉遊戲</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 遊戲主畫面 -->
+  <div id="game-container">
+
+    <!-- 背景圖 -->
+    <img id="background" src="上課資源/bg.png" alt="背景" />
+
+    <!-- === 遊戲角色區域 === -->
+
+    <!-- 蜜蜂：最左邊、垂直中間 -->
+    <img id="bee" class="sprite" src="上課資源/bee.png" alt="蜜蜂" />
+
+    <!-- 蜻蜓：蜜蜂右側 -->
+    <img id="dragonfly" class="sprite" src="上課資源/dragonfly.png" alt="蜻蜓" />
+
+    <!-- 粉紅花：上方中間偏左 -->
+    <img id="flower-pink" class="sprite" src="上課資源/flower1.png" alt="粉紅花" />
+
+    <!-- 紅花：右側中間 -->
+    <img id="flower-red" class="sprite" src="上課資源/Flower-4.png" alt="紅花" />
+
+    <!-- 草莓：中間偏左下方 -->
+    <img id="berry" class="sprite" src="上課資源/berry.png" alt="草莓" />
+
+    <!-- 大蒜：中間偏右 -->
+    <img id="garlic" class="sprite" src="上課資源/garlic.png" alt="大蒜" />
+
+    <!-- === 狀態與提示區域 === -->
+    <!-- OK 標記：預設隱藏，碰到花時顯示 -->
+    <img id="ok-pink" class="ok-mark" src="上課資源/ok.png" alt="OK" />
+    <img id="ok-red" class="ok-mark" src="上課資源/ok.png" alt="OK" />
+
+    <!-- 成功提示文字：預設隱藏 -->
+    <div id="success-msg">授粉成功</div>
+
+    <!-- === 方向控制區域（獨立區塊，左下角）=== -->
+    <div id="controls">
+      <div id="controls-inner">
+        <!-- 上 -->
+        <img id="arrow-up"    class="arrow" src="上課資源/arrow.png" alt="上" />
+        <!-- 下 -->
+        <img id="arrow-down"  class="arrow" src="上課資源/arrow.png" alt="下" />
+        <!-- 左 -->
+        <img id="arrow-left"  class="arrow" src="上課資源/arrow.png" alt="左" />
+        <!-- 右 -->
+        <img id="arrow-right" class="arrow" src="上課資源/arrow.png" alt="右" />
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

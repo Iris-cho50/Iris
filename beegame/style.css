@@ -1,0 +1,229 @@
+/* === 全域重置 === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #1a1a2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* === 遊戲容器 === */
+#game-container {
+  position: relative;
+  width: 960px;
+  height: 540px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* === 背景圖 === */
+#background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* === 所有角色共用基礎樣式 === */
+.sprite {
+  position: absolute;
+  z-index: 10;
+  object-fit: contain;
+}
+
+/* -----------------------------------------------
+   浮動動畫 Keyframes
+   多種變化：幅度、是否帶輕微旋轉
+   -------------------------------------------- */
+
+/* 蜜蜂：上下幅度大 + 輕微左右傾斜，模擬飛行拍翅感。使用 --flip 控制左右翻轉 */
+#bee {
+  --flip: 1;
+  z-index: 100; /* 確保蜜蜂在最上層 */
+}
+
+@keyframes float-bee {
+  0%   { transform: translateY(0px)   rotate(-4deg) scaleX(var(--flip, 1)); }
+  50%  { transform: translateY(-16px) rotate(4deg)  scaleX(var(--flip, 1)); }
+  100% { transform: translateY(0px)   rotate(-4deg) scaleX(var(--flip, 1)); }
+}
+
+/* 蜻蜓：速度快，幅度中等，稍微晃動 */
+@keyframes float-dragonfly {
+  0%   { transform: translateY(0px)   rotate(2deg);  }
+  50%  { transform: translateY(-12px) rotate(-2deg); }
+  100% { transform: translateY(0px)   rotate(2deg);  }
+}
+
+/* 粉紅花：慢速輕柔，幅度小 */
+@keyframes float-gentle {
+  0%   { transform: translateY(0px);  }
+  50%  { transform: translateY(-10px);}
+  100% { transform: translateY(0px);  }
+}
+
+/* 紅花：中速，幅度稍大 */
+@keyframes float-medium {
+  0%   { transform: translateY(0px);  }
+  50%  { transform: translateY(-14px);}
+  100% { transform: translateY(0px);  }
+}
+
+/* 草莓：輕輕搖擺 */
+@keyframes float-berry {
+  0%   { transform: translateY(0px)  rotate(-3deg); }
+  50%  { transform: translateY(-8px) rotate(3deg);  }
+  100% { transform: translateY(0px)  rotate(-3deg); }
+}
+
+/* 大蒜：緩慢沉穩地上下 */
+@keyframes float-slow {
+  0%   { transform: translateY(0px);  }
+  50%  { transform: translateY(-10px);}
+  100% { transform: translateY(0px);  }
+}
+
+/* 箭頭面板：輕微脈動（縮放） */
+@keyframes float-controls {
+  0%   { transform: translateY(0px);  }
+  50%  { transform: translateY(-5px); }
+  100% { transform: translateY(0px);  }
+}
+
+/* -----------------------------------------------
+   角色定位
+   注意：使用 calc(X% - 半高px) 取代 translateY(-50%)
+         讓 transform 完全交給浮動動畫使用
+   -------------------------------------------- */
+
+/* 蜜蜂：最左邊、垂直中間 (80px 高 → top = 50% - 40px) */
+#bee {
+  width: 80px;
+  left: 24px;
+  top: calc(50% - 40px);
+  animation: float-bee 2.2s ease-in-out infinite;
+}
+
+/* 蜻蜓：位置由 JS 隨機設定 */
+#dragonfly {
+  width: 80px;
+  animation: float-dragonfly 1.6s ease-in-out infinite;
+  animation-delay: -0.4s;
+}
+
+/* 粉紅花：位置由 JS 隨機設定 */
+#flower-pink {
+  width: 90px;
+  animation: float-gentle 3.0s ease-in-out infinite;
+  animation-delay: -1.2s;
+}
+
+/* 紅花：位置由 JS 隨機設定 */
+#flower-red {
+  width: 90px;
+  animation: float-medium 2.6s ease-in-out infinite;
+  animation-delay: -0.8s;
+}
+
+/* 草莓：位置由 JS 隨機設定 */
+#berry {
+  width: 72px;
+  animation: float-berry 2.8s ease-in-out infinite;
+  animation-delay: -1.8s;
+}
+
+/* 大蒜：位置由 JS 隨機設定 */
+#garlic {
+  width: 72px;
+  animation: float-slow 3.4s ease-in-out infinite;
+  animation-delay: -0.6s;
+}
+
+/* -----------------------------------------------
+   方向控制區（獨立區塊，左下角）
+   -------------------------------------------- */
+#controls {
+  position: absolute;
+  z-index: 20;
+  bottom: 18px;
+  left: 18px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 220, 50, 0.55);
+  border-radius: 14px;
+  padding: 10px 14px;
+  backdrop-filter: blur(4px);
+  animation: float-controls 3.8s ease-in-out infinite;
+  animation-delay: -2.0s;
+}
+
+#controls-inner {
+  display: grid;
+  grid-template-columns: 50px 50px 50px 50px;
+  grid-template-rows: 50px;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 箭頭圖示共用 */
+.arrow {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: filter 0.1s ease;
+}
+
+.arrow:hover {
+  filter: brightness(1.3);
+}
+
+/* 旋轉方向（不再用 transform 的 scale，改用 filter 的 hover 效果避免衝突） */
+#arrow-up    { transform: rotate(-90deg); }
+#arrow-up:hover { transform: rotate(-90deg) scale(1.15); }
+
+#arrow-down  { transform: rotate(90deg); }
+#arrow-down:hover { transform: rotate(90deg) scale(1.15); }
+
+#arrow-left  { transform: rotate(180deg); }
+#arrow-left:hover { transform: rotate(180deg) scale(1.15); }
+
+#arrow-right { transform: rotate(0deg); }
+#arrow-right:hover { transform: rotate(0deg) scale(1.15); }
+
+/* -----------------------------------------------
+   狀態與提示區域
+   -------------------------------------------- */
+.ok-mark {
+  position: absolute;
+  width: 40px;
+  z-index: 50;
+  display: none; /* 預設隱藏 */
+}
+
+#success-msg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.9);
+  color: #ff4081;
+  font-size: 48px;
+  font-weight: bold;
+  padding: 20px 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 4px solid #ff4081;
+  z-index: 200;
+  display: none; /* 預設隱藏 */
+}
